@@ -10,9 +10,11 @@ class Contacts {
 
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "contact_id")
-    var id: Int? = null
+    var id: Int = 0
+
     @ColumnInfo(name = "contact_name")
     var nome: String? = null
+
     @ColumnInfo(name = "contact_email")
     var email: String? = null
 
