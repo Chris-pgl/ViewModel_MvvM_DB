@@ -5,8 +5,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.databinding.DataBindingUtil
+import com.example.mvvm_architectur_roomdb.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var contactViewModel: MyViewModel
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,5 +24,11 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
+
+        //ROOM Database
+        val dao = ContactDatabase.getDatabase
+        val repository = Repository(dao)
     }
 }
