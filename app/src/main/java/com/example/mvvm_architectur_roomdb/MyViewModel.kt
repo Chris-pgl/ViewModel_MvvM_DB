@@ -37,7 +37,3 @@ class MyViewModel(private val repository: Repository): ViewModel() {
 }
 
 
-
-
-
-}
