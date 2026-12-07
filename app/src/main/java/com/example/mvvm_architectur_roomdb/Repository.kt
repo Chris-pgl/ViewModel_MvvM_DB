@@ -1,9 +1,10 @@
 package com.example.mvvm_architectur_roomdb
 
+import android.app.Application
 import androidx.lifecycle.LiveData
 
 
-class Repository(private val contactDao: ContactDAO){
+class Repository(private val contactDao: ContactDAO): Application() {
 
     val allContacts: LiveData<List<Contacts>> = contactDao.getAllContacts()
 
