@@ -3,6 +3,12 @@
 <layout xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="contact"
+            type="com.example.mvvm_architectur_roomdb.Contacts" />
+    </data>
 <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_margin="16dp"
     android:layout_width="match_parent"
@@ -13,7 +19,7 @@
         android:id="@+id/textName"
         android:layout_width="378dp"
         android:layout_height="48dp"
-        android:text="Name"
+        android:text="@{contact.nome}"
         android:textSize="32sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -21,10 +27,11 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/textEmail"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
-        android:text="email"
+        android:text="@{contact.email}"
         android:textSize="28sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
